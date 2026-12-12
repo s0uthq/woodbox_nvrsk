@@ -72,6 +72,70 @@
         .lightbox-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; border: none; padding: 0; }
         .lightbox-dot.active { background: white; }
         .lightbox-counter { color: white; margin-top: 10px; font-size: 0.9rem; opacity: 0.7; }
+         /* МОБИЛЬНАЯ ВЕРСИЯ ДЛЯ СТРАНИЦЫ ТОВАРОВ */
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column; /* Кнопка "Назад" и заголовок друг под другом */
+        align-items: flex-start;
+        gap: 10px;
+        padding: 20px 0;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    /* Сетка товаров: на телефоне 2 товара в ряд (чтобы было видно ассортимент) */
+    .products {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px;
+    }
+
+    /* Уменьшаем картинки и текст на карточках товара */
+    .product-img {
+        height: 150px; 
+    }
+    
+    .product-title {
+        font-size: 0.9rem;
+    }
+    
+    .product-price {
+        font-size: 1rem;
+    }
+    
+    .btn-order {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+}
+/* КРАСИВОЕ МЕНЮ НА ТЕЛЕФОНЕ */
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed; /* Меню на весь экран */
+        top: 56px; /* Высота вашей шапки */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 56px); /* На всю оставшуюся высоту */
+        background: #5d4037; /* Коричневый фон (цвет шапки) */
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding-top: 20px;
+    }
+
+    .nav-menu a {
+        color: white; /* Белый текст на коричневом фоне */
+        font-size: 1.2rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .nav-menu a:hover {
+        background: rgba(255,255,255,0.1);
+        color: #ffccbc; /* Цвет при нажатии */
+    }
+}
     </style>
 </head>
 <body>

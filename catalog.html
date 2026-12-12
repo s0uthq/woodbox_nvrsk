@@ -188,6 +188,64 @@
             .category-card { height: 120px; }
             .page-title h1 { font-size: 1.8rem; }
         }
+        /* МОБИЛЬНАЯ ВЕРСИЯ ДЛЯ КАТАЛОГА */
+@media (max-width: 768px) {
+    .page-title h1 {
+        font-size: 1.8rem; /* Уменьшаем заголовок */
+        padding-top: 20px;
+    }
+
+    /* Сетка категорий: 2 колонки вместо 4 */
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 15px;
+    }
+
+    /* Делаем плитки чуть ниже, чтобы они не были гигантскими */
+    .category-card {
+        height: 120px;
+    }
+
+    .category-card span {
+        font-size: 1.1rem; /* Чуть уменьшаем текст на плитках */
+    }
+
+    /* Блок "Хиты продаж" - 1 товар в ряд или 2, если экран позволяет */
+    .bestsellers-grid {
+        grid-template-columns: 1fr; /* На телефоне лучше по одному товару в ряд */
+    }
+    
+    .bestsellers-title {
+        font-size: 1.5rem;
+    }
+}
+/* КРАСИВОЕ МЕНЮ НА ТЕЛЕФОНЕ */
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed; /* Меню на весь экран */
+        top: 56px; /* Высота вашей шапки */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 56px); /* На всю оставшуюся высоту */
+        background: #5d4037; /* Коричневый фон (цвет шапки) */
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding-top: 20px;
+    }
+
+    .nav-menu a {
+        color: white; /* Белый текст на коричневом фоне */
+        font-size: 1.2rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .nav-menu a:hover {
+        background: rgba(255,255,255,0.1);
+        color: #ffccbc; /* Цвет при нажатии */
+    }
+}
     </style>
 </head>
 <body>

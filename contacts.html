@@ -125,6 +125,50 @@
             .contact-box { padding: 30px 20px; }
             .contact-box h1 { font-size: 2rem; }
         }
+        /* МОБИЛЬНАЯ ВЕРСИЯ ДЛЯ КОНТАКТОВ */
+@media (max-width: 768px) {
+    .contact-box {
+        padding: 30px 15px; /* Уменьшаем внутренние отступы */
+        border-radius: 0; /* Убираем скругления, чтобы карточка была на весь экран */
+        box-shadow: none;
+    }
+    
+    .contact-box h1 {
+        font-size: 2rem;
+    }
+
+    .btn-social {
+        font-size: 1rem;
+        padding: 12px;
+    }
+}
+/* КРАСИВОЕ МЕНЮ НА ТЕЛЕФОНЕ */
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed; /* Меню на весь экран */
+        top: 56px; /* Высота вашей шапки */
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 56px); /* На всю оставшуюся высоту */
+        background: #5d4037; /* Коричневый фон (цвет шапки) */
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding-top: 20px;
+    }
+
+    .nav-menu a {
+        color: white; /* Белый текст на коричневом фоне */
+        font-size: 1.2rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .nav-menu a:hover {
+        background: rgba(255,255,255,0.1);
+        color: #ffccbc; /* Цвет при нажатии */
+    }
+}
     </style>
 </head>
 <body>
