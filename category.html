@@ -112,28 +112,35 @@
 /* КРАСИВОЕ МЕНЮ НА ТЕЛЕФОНЕ */
 @media (max-width: 768px) {
     .nav-menu {
-        position: fixed; /* Меню на весь экран */
-        top: 56px; /* Высота вашей шапки */
+        position: fixed;
+        top: 56px; /* Высота шапки */
         left: 0;
         width: 100%;
-        height: calc(100vh - 56px); /* На всю оставшуюся высоту */
-        background: #5d4037; /* Коричневый фон (цвет шапки) */
+        height: calc(100vh - 56px);
+        background: var(--primary-color, #5d4037); /* Используем переменную цвета или запасной */
         margin: 0;
         border-radius: 0;
         box-shadow: none;
         padding-top: 20px;
+        
+        /* ВОТ ГЛАВНОЕ ИЗМЕНЕНИЕ: */
+        align-items: center; /* Центрируем сами ссылки по горизонтали */
     }
 
     .nav-menu a {
-        color: white; /* Белый текст на коричневом фоне */
+        color: white;
         font-size: 1.2rem;
-        text-align: center;
+        text-align: center; /* Текст внутри ссылки по центру */
         border-bottom: 1px solid rgba(255,255,255,0.1);
+        
+        /* Делаем ссылки шире, чтобы они были как кнопки на всю ширину */
+        width: 100%; 
+        padding: 20px 0; /* Увеличиваем отступы сверху и снизу, чтобы было удобно нажимать */
     }
     
     .nav-menu a:hover {
         background: rgba(255,255,255,0.1);
-        color: #ffccbc; /* Цвет при нажатии */
+        color: #ffccbc;
     }
 }
     </style>
