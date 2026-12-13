@@ -115,71 +115,837 @@
     </footer>
 
     <script>
-        // --- БАЗА ТОВАРОВ (ПОЛНАЯ, 40 ШТУК) ---
+        // --- БАЗА ТОВАРОВ (ОТФОРМАТИРОВАНА ДЛЯ УДОБНОГО ЧТЕНИЯ) ---
         const productsDB = [
-            // === РЕМНИ ===
-            { id: 1, title: "Ремень кожаный классический", price: 4500, category: "belts", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
-            { id: 2, title: "Ремень с кованой пряжкой", price: 5200, category: "belts", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
-            { id: 12, title: "Ремень женский с тиснением", price: 4200, category: "belts", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
-            { id: 13, title: "Ремень детский", price: 2000, category: "belts", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
-            { id: 38, title: "Ремень с двойной пряжкой", price: 5800, category: "belts", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
+            // ==========================================
+            // РЕМНИ (8 штук)
+            // ==========================================
+            { 
+                id: 1, 
+                title: "Ремень классический", 
+                price: 3500, 
+                category: "belts", 
+                images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Ремень", 
+                    "Вид": "Классический", 
+                    "Длина": "110 см", 
+                    "Ширина": "35 мм", 
+                    "Доступные цвета": "Коричневый, Черный" 
+                } 
+            },
+            { 
+                id: 2, 
+                title: "Ремень с кованой пряжкой", 
+                price: 4500, 
+                category: "belts", 
+                images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Ремень", 
+                    "Вид": "С кованой пряжкой", 
+                    "Длина": "115 см", 
+                    "Ширина": "40 мм", 
+                    "Доступные цвета": "Темно-коричневый" 
+                } 
+            },
+            { 
+                id: 3, 
+                title: "Ремень женский", 
+                price: 3000, 
+                category: "belts", 
+                images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Ремень", 
+                    "Вид": "Женский", 
+                    "Длина": "95 см", 
+                    "Ширина": "25 мм", 
+                    "Доступные цвета": "Белый, Бежевый, Бордовый" 
+                } 
+            },
+            { 
+                id: 4, 
+                title: "Ремень с тиснением", 
+                price: 4000, 
+                category: "belts", 
+                images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Ремень", 
+                    "Вид": "С тиснением", 
+                    "Длина": "105 см", 
+                    "Ширина": "35 мм", 
+                    "Доступные цвета": "Коричневый, Черный" 
+                } 
+            },
+            { 
+                id: 5, 
+                title: "Ремень военный (двойной)", 
+                price: 5000, 
+                category: "belts", 
+                images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Ремень", 
+                    "Вид": "Военный", 
+                    "Длина": "120 см", 
+                    "Ширина": "45 мм", 
+                    "Доступные цвета": "Оливковый, Черный" 
+                } 
+            },
+            { 
+                id: 6, 
+                title: "Ремень плетеный", 
+                price: 3800, 
+                category: "belts", 
+                images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Ремень", 
+                    "Вид": "Плетеный", 
+                    "Длина": "110 см", 
+                    "Ширина": "30 мм", 
+                    "Доступные цвета": "Натуральный, Черный" 
+                } 
+            },
+            { 
+                id: 7, 
+                title: "Ремень детский", 
+                price: 1500, 
+                category: "belts", 
+                images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Ремень", 
+                    "Вид": "Детский", 
+                    "Длина": "Регулируемая", 
+                    "Ширина": "20 мм", 
+                    "Доступные цвета": "Синий, Красный" 
+                } 
+            },
+            { 
+                id: 8, 
+                title: "Ремень широкий", 
+                price: 4800, 
+                category: "belts", 
+                images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Ремень", 
+                    "Вид": "Широкий", 
+                    "Длина": "105 см", 
+                    "Ширина": "50 мм", 
+                    "Доступные цвета": "Темно-коричневый, Черный" 
+                } 
+            },
 
-            // === КОШЕЛЬКИ ===
-            { id: 3, title: "Портмоне с отделением для монет", price: 3200, category: "wallets", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
-            { id: 4, title: "Кошелек-книжка ручной работы", price: 3800, category: "wallets", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
-            { id: 14, title: "Кошелек мини (картхолдер)", price: 2800, category: "wallets", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
-            { id: 15, title: "Женский клатч на молнии", price: 5500, category: "wallets", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
-            { id: 16, title: "Портмоне на молнии (Zip-Around)", price: 6200, category: "wallets", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
-            { id: 37, title: "Кожаный кошелек для мелочи", price: 1000, category: "wallets", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
+            // ==========================================
+            // КОШЕЛЬКИ (25 штук)
+            // ==========================================
+            { 
+                id: 9, 
+                title: "Портмоне классическое", 
+                price: 3200, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "6 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Коричневый, Черный" 
+                } 
+            },
+            { 
+                id: 10, 
+                title: "Кошелек-книжка", 
+                price: 3800, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Книжка", 
+                    "Отделения для карт": "8 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Черный, Шоколад" 
+                } 
+            },
+            { 
+                id: 11, 
+                title: "Картхолдер мини", 
+                price: 1500, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Картхолдер", 
+                    "Отделения для карт": "4 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Черный, Синий" 
+                } 
+            },
+            { 
+                id: 12, 
+                title: "Женский клатч", 
+                price: 4500, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Клатч", 
+                    "Отделения для карт": "4 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Красный, Бежевый" 
+                } 
+            },
+            { 
+                id: 13, 
+                title: "Портмоне на молнии", 
+                price: 5200, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Лонгер", 
+                    "Отделения для карт": "12 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Черный, Коричневый" 
+                } 
+            },
+            { 
+                id: 14, 
+                title: "Кошелек-монетница", 
+                price: 1000, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Монетница", 
+                    "Отделения для карт": "1 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Рыжий, Черный" 
+                } 
+            },
+            { 
+                id: 15, 
+                title: "Кошелек с двумя отделениями", 
+                price: 3600, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "10 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Черный, Темно-синий" 
+                } 
+            },
+            { 
+                id: 16, 
+                title: "Кошелек тонкий", 
+                price: 2800, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Картхолдер", 
+                    "Отделения для карт": "6 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Коричневый" 
+                } 
+            },
+            { 
+                id: 17, 
+                title: "Портмоне с ремешком", 
+                price: 4200, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "8 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Черный, Бордовый" 
+                } 
+            },
+            { 
+                id: 18, 
+                title: "Кошелек женский на кнопке", 
+                price: 3000, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Книжка", 
+                    "Отделения для карт": "6 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Красный, Белый" 
+                } 
+            },
+            { 
+                id: 19, 
+                title: "Кошелек мужской", 
+                price: 3500, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "6 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Черный, Шоколад" 
+                } 
+            },
+            { 
+                id: 20, 
+                title: "Кошелек с вышивкой", 
+                price: 4800, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Клатч", 
+                    "Отделения для карт": "4 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Бежевый, Коричневый" 
+                } 
+            },
+            { 
+                id: 21, 
+                title: "Кошелек на молнии", 
+                price: 3900, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Лонгер", 
+                    "Отделения для карт": "10 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Синий, Черный" 
+                } 
+            },
+            { 
+                id: 22, 
+                title: "Кошелек винтаж", 
+                price: 5500, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "8 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Темно-коричневый" 
+                } 
+            },
+            { 
+                id: 23, 
+                title: "Кошелек с гравировкой", 
+                price: 4000, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "6 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Черный, Коричневый" 
+                } 
+            },
+            { 
+                id: 24, 
+                title: "Мини-кошелек", 
+                price: 1200, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Монетница", 
+                    "Отделения для карт": "2 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Белый, Рыжий" 
+                } 
+            },
+            { 
+                id: 25, 
+                title: "Кошелек фермерский", 
+                price: 2600, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Книжка", 
+                    "Отделения для карт": "6 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Оливковый" 
+                } 
+            },
+            { 
+                id: 26, 
+                title: "Кошелек бизнес-класс", 
+                price: 6000, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "12 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Черный" 
+                } 
+            },
+            { 
+                id: 27, 
+                title: "Кошелек повседневный", 
+                price: 2200, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Картхолдер", 
+                    "Отделения для карт": "4 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Серый" 
+                } 
+            },
+            { 
+                id: 28, 
+                title: "Кошелек необычный", 
+                price: 3400, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Клатч", 
+                    "Отделения для карт": "6 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Синий" 
+                } 
+            },
+            { 
+                id: 29, 
+                title: "Кошелек толстый", 
+                price: 3100, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "8 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Бордовый" 
+                } 
+            },
+            { 
+                id: 30, 
+                title: "Кошелек легкий", 
+                price: 1800, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Монетница", 
+                    "Отделения для карт": "3 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Желтый" 
+                } 
+            },
+            { 
+                id: 31, 
+                title: "Кошелек компактный", 
+                price: 2000, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Картхолдер", 
+                    "Отделения для карт": "5 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Рыжий" 
+                } 
+            },
+            { 
+                id: 32, 
+                title: "Кошелек с замком", 
+                price: 4300, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Лонгер", 
+                    "Отделения для карт": "10 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Черный" 
+                } 
+            },
+            { 
+                id: 33, 
+                title: "Кошелек с цепочкой", 
+                price: 3700, 
+                category: "wallets", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Клатч", 
+                    "Отделения для карт": "4 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Бежевый" 
+                } 
+            },
 
-            // === АКСЕССУАРЫ ===
-            { id: 5, title: "Брелок из латуни и кожи", price: 1200, category: "keychains", images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&auto=format"] },
-            { id: 17, title: "Обложка для паспорта", price: 2500, category: "keychains", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
-            { id: 18, title: "Ключница на кнопке", price: 1500, category: "keychains", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
-            { id: 19, title: "Браслет кожаный плетеный", price: 1200, category: "keychains", images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format"] },
-            { id: 20, title: "Подставка под кружку (кожаная)", price: 800, category: "keychains", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
-            { id: 36, title: "Кожаный брелок для ключей (авто)", price: 1100, category: "keychains", images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&auto=format"] },
-            { id: 40, title: "Браслет с тиснением", price: 1300, category: "keychains", images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format"] },
+            // ==========================================
+            // АКСЕССУАРЫ (21 штука)
+            // ==========================================
+            { 
+                id: 34, 
+                title: "Чехол для наушников из кожи", 
+                price: 1500, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Чехол для наушников", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Черный, Коричневый" 
+                } 
+            },
+            { 
+                id: 35, 
+                title: "Брелок кожаный (круглый)", 
+                price: 500, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Брелок", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Рыжий, Черный" 
+                } 
+            },
+            { 
+                id: 36, 
+                title: "Брелок кожаный (плетеный)", 
+                price: 600, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Брелок", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Коричневый, Оливковый" 
+                } 
+            },
+            { 
+                id: 37, 
+                title: "Брелок кожаный (квадрат)", 
+                price: 500, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Брелок", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Черный, Синий" 
+                } 
+            },
+            { 
+                id: 38, 
+                title: "Брелок кожаный (авто)", 
+                price: 700, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Брелок", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Темно-коричневый" 
+                } 
+            },
+            { 
+                id: 39, 
+                title: "Брелок кожаный (длинный)", 
+                price: 800, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Брелок", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Бежевый, Черный" 
+                } 
+            },
+            { 
+                id: 40, 
+                title: "Браслет кожаный (тонкий)", 
+                price: 900, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Черный, Красный" 
+                } 
+            },
+            { 
+                id: 41, 
+                title: "Браслет кожаный (широкий)", 
+                price: 1100, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Коричневый" 
+                } 
+            },
+            { 
+                id: 42, 
+                title: "Браслет кожаный (с камнем)", 
+                price: 1500, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Черный, Серый" 
+                } 
+            },
+            { 
+                id: 43, 
+                title: "Браслет кожаный (двойной)", 
+                price: 1200, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Оливковый, Черный" 
+                } 
+            },
+            { 
+                id: 44, 
+                title: "Браслет кожаный (с заклепками)", 
+                price: 1300, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Коричневый, Бежевый" 
+                } 
+            },
+            { 
+                id: 45, 
+                title: "Браслет кожаный (плетеный)", 
+                price: 1000, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Синий, Черный" 
+                } 
+            },
+            { 
+                id: 46, 
+                title: "Браслет кожаный (с бусиной)", 
+                price: 1400, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Белый, Серый" 
+                } 
+            },
+            { 
+                id: 47, 
+                title: "Браслет кожаный (с тиснением)", 
+                price: 1100, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Рыжий" 
+                } 
+            },
+            { 
+                id: 48, 
+                title: "Браслет кожаный (на шнурке)", 
+                price: 800, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Черный, Красный" 
+                } 
+            },
+            { 
+                id: 49, 
+                title: "Браслет кожаный (с пряжкой)", 
+                price: 1200, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Браслет", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Коричневый, Черный" 
+                } 
+            },
+            { 
+                id: 50, 
+                title: "Обложка для паспорта (классика)", 
+                price: 2000, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Обложка для паспорта", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Синий, Черный" 
+                } 
+            },
+            { 
+                id: 51, 
+                title: "Обложка для паспорта (с тиснением)", 
+                price: 2500, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Обложка для паспорта", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Бордовый, Натуральный" 
+                } 
+            },
+            { 
+                id: 52, 
+                title: "Сумка на ремень (бананка)", 
+                price: 4500, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Сумка на ремень", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Черный, Коричневый" 
+                } 
+            },
+            { 
+                id: 53, 
+                title: "Ключница на кнопке", 
+                price: 1200, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Ключница", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Рыжий, Черный" 
+                } 
+            },
+            { 
+                id: 54, 
+                title: "Ключница на молнии", 
+                price: 1500, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Ключница", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Шоколад, Синий" 
+                } 
+            },
+            { 
+                id: 55, 
+                title: "Ключница с карабином", 
+                price: 1800, 
+                category: "keychains", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Ключница", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Черный" 
+                } 
+            },
 
-            // === СУМКИ / ОДЕЖДА ===
-            { id: 8, title: "Сумка-шоппер кожаная", price: 8500, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
-            { id: 21, title: "Барсетка мужская", price: 6500, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
-            { id: 22, title: "Сумка через плечо (кросс-боди)", price: 7800, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
-            { id: 23, title: "Рюкзак кожаный городской", price: 12000, category: "clothes", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
-            { id: 24, title: "Поясная сумка (бананка)", price: 4800, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
-            { id: 39, title: "Кожаный портфель-мессенджер", price: 11000, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
-
-            // === ПРОЧЕЕ (Кожа) ===
-            { id: 25, title: "Чехол для очков", price: 1800, category: "leather_other", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
-            { id: 26, title: "Обложка для ежедневника А5", price: 3500, category: "leather_other", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
-            { id: 27, title: "Чехол для ножа", price: 1500, category: "leather_other", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
-            { id: 28, title: "Кожаный стакан (складной)", price: 2200, category: "leather_other", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
-            { id: 29, title: "Портфель для документов", price: 9500, category: "leather_other", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
-            { id: 30, title: "Кожаный органайзер для проводов", price: 1400, category: "leather_other", images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&auto=format"] },
-            { id: 31, title: "Фляга в кожаном чехле", price: 4500, category: "leather_other", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
-            { id: 32, title: "Набор для ухода за обувью (кожаный)", price: 2600, category: "leather_other", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
-            { id: 33, title: "Подвеска на шею (кожаная)", price: 900, category: "leather_other", images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format"] },
-            { id: 34, title: "Кожаный кейс для инструментов", price: 7800, category: "leather_other", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
-            { id: 35, title: "Чехол для планшета", price: 4200, category: "leather_other", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
-
-            // === ДЕРЕВО (для теста) ===
-            { id: 9, title: "Тарелка из дуба", price: 2800, category: "dishes", images: ["https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&auto=format"] },
-            { id: 10, title: "Разделочная доска", price: 1500, category: "dishes", images: ["https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=600&auto=format"] },
-
-            // === ИГРУШКИ (для теста) ===
-            { id: 6, title: "Мишка вязаный плюшевый", price: 2500, category: "toys", images: ["https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format"] },
-            { id: 7, title: "Зайка серый вязаный", price: 2200, category: "toys", images: ["https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format"] }
+            // ==========================================
+            // РАСПРОДАЖА (4 штуки)
+            // ==========================================
+            { 
+                id: 56, 
+                title: "Кошелек классический (уценка)", 
+                price: 2000, 
+                category: "sale", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Портмоне", 
+                    "Отделения для карт": "6 шт", 
+                    "Монетница": "Есть", 
+                    "Доступные цвета": "Коричневый (царапина)" 
+                } 
+            },
+            { 
+                id: 57, 
+                title: "Кошелек-книжка (уценка)", 
+                price: 2500, 
+                category: "sale", 
+                images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Книжка", 
+                    "Отделения для карт": "8 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Черный (потертость)" 
+                } 
+            },
+            { 
+                id: 58, 
+                title: "Картхолдер (уценка)", 
+                price: 1000, 
+                category: "sale", 
+                images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Кошелёк", 
+                    "Вид": "Картхолдер", 
+                    "Отделения для карт": "4 шт", 
+                    "Монетница": "Нет", 
+                    "Доступные цвета": "Синий (брак кнопки)" 
+                } 
+            },
+            { 
+                id: 59, 
+                title: "Сумка на ремень (уценка)", 
+                price: 3500, 
+                category: "sale", 
+                images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&auto=format"], 
+                specs: { 
+                    "Тип": "Аксессуар", 
+                    "Вид": "Сумка на ремень", 
+                    "Материал": "Кожа", 
+                    "Доступные цвета": "Коричневый (царапина на ремне)" 
+                } 
+            }
         ];
 
         const categoryNames = {
-            'all': 'Все изделия',
-            'belts': 'Ремни',
-            'wallets': 'Кошельки',
+            'all': 'Все изделия', 
+            'belts': 'Ремни', 
+            'wallets': 'Кошельки', 
             'keychains': 'Аксессуары',
-            'toys': 'Игрушки',
-            'clothes': 'Одежда',
-            'dishes': 'Посуда',
-            'leather_other': 'Прочее (Кожа)'
+            'sale': 'Распродажа',
+            'toys': 'Игрушки', 
+            'clothes': 'Одежда', 
+            'dishes': 'Посуда' 
         };
 
         const productGrid = document.getElementById('product-grid');
@@ -196,7 +962,6 @@
         function renderProducts() {
             productGrid.innerHTML = '';
             
-            // Фильтруем товары
             const filtered = currentCategory === 'all' 
                 ? productsDB 
                 : productsDB.filter(p => p.category === currentCategory);
