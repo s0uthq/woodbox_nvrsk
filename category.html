@@ -8,7 +8,7 @@
         :root {
             --primary-color: #5d4037;
             --accent-color: #d84315;
-            --bg-color: #f9f6f2;
+            --bg-color: #f4f1ed;
             --card-bg: #ffffff;
             --text-color: #333;
             --shadow: 0 4px 12px rgba(0,0,0,0.08);
@@ -36,7 +36,7 @@
         .nav-menu a { color: var(--text-color); text-decoration: none; padding: 15px 20px; border-bottom: 1px solid #eee; font-weight: 500; }
         .nav-menu a:hover { background-color: #f0f0f0; color: var(--accent-color); }
 
-        /* Заголовок */
+        /* Основной контент */
         main { flex: 1; padding-bottom: 50px; }
         .page-header { padding: 30px 0; display: flex; align-items: center; gap: 20px; }
         .back-btn { text-decoration: none; color: var(--primary-color); font-weight: bold; display: flex; align-items: center; gap: 5px; transition: opacity 0.3s; }
@@ -45,15 +45,31 @@
 
         /* Сетка товаров */
         .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
-        .product-card { background: var(--card-bg); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 0.3s; }
+        
+        .product-card { 
+            background: var(--card-bg); 
+            border-radius: 10px; 
+            overflow: hidden; 
+            box-shadow: var(--shadow); 
+            display: flex; 
+            flex-direction: column; 
+            transition: transform 0.3s; 
+        }
         .product-card:hover { transform: translateY(-5px); }
-        .product-img-wrapper { position: relative; cursor: pointer; overflow: hidden; }
-        .product-img { width: 100%; height: 220px; object-fit: cover; background: #eee; display: block; transition: transform 0.3s; }
+        
+        /* Обертка картинки */
+        .product-img-wrapper { position: relative; display: block; overflow: hidden; height: 220px; text-decoration: none; }
+        .product-img { width: 100%; height: 100%; object-fit: cover; background: #eee; display: block; transition: transform 0.3s; }
         .product-img-wrapper:hover .product-img { transform: scale(1.05); }
+        
         .photo-count { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6); color: white; font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; pointer-events: none; }
+        
+        /* Инфо */
         .product-info { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; }
-        .product-title { font-size: 1rem; margin: 0 0 5px; font-weight: 600; }
+        .product-title { font-size: 1rem; margin: 0 0 5px; font-weight: 600; text-decoration: none; color: var(--text-color); display: block; }
+        .product-title:hover { color: var(--accent-color); }
         .product-price { color: var(--accent-color); font-weight: bold; font-size: 1.1rem; margin-bottom: 10px; }
+        
         .btn-order { margin-top: auto; background-color: var(--primary-color); color: white; text-align: center; padding: 10px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background 0.3s; }
         .btn-order:hover { background: #3e2723; }
 
@@ -61,88 +77,11 @@
         footer { background: var(--primary-color); color: white; text-align: center; padding: 20px; }
         footer p { margin: 5px 0; font-size: 0.9rem; }
 
-        /* ЛАЙТБОКС */
-        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; flex-direction: column; padding: 20px; box-sizing: border-box; }
-        .lightbox.active { display: flex; }
-        .lightbox-img { max-width: 90%; max-height: 80vh; object-fit: contain; border-radius: 5px; }
-        .lightbox-close { position: absolute; top: 20px; right: 30px; color: white; font-size: 2.5rem; cursor: pointer; background: none; border: none; }
-        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); color: white; font-size: 2.5rem; cursor: pointer; background: rgba(0,0,0,0.4); border: none; padding: 10px 18px; border-radius: 50%; user-select: none; }
-        .lightbox-prev { left: 20px; } .lightbox-next { right: 20px; }
-        .lightbox-dots { display: flex; gap: 8px; margin-top: 15px; }
-        .lightbox-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; border: none; padding: 0; }
-        .lightbox-dot.active { background: white; }
-        .lightbox-counter { color: white; margin-top: 10px; font-size: 0.9rem; opacity: 0.7; }
-         /* МОБИЛЬНАЯ ВЕРСИЯ ДЛЯ СТРАНИЦЫ ТОВАРОВ */
-@media (max-width: 768px) {
-    .page-header {
-        flex-direction: column; /* Кнопка "Назад" и заголовок друг под другом */
-        align-items: flex-start;
-        gap: 10px;
-        padding: 20px 0;
-    }
-    
-    .page-title {
-        font-size: 1.5rem;
-    }
-
-    /* Сетка товаров: на телефоне 2 товара в ряд (чтобы было видно ассортимент) */
-    .products {
-        grid-template-columns: repeat(2, 1fr); 
-        gap: 15px;
-    }
-
-    /* Уменьшаем картинки и текст на карточках товара */
-    .product-img {
-        height: 150px; 
-    }
-    
-    .product-title {
-        font-size: 0.9rem;
-    }
-    
-    .product-price {
-        font-size: 1rem;
-    }
-    
-    .btn-order {
-        padding: 8px;
-        font-size: 0.9rem;
-    }
-}
-/* КРАСИВОЕ МЕНЮ НА ТЕЛЕФОНЕ */
-@media (max-width: 768px) {
-    .nav-menu {
-        position: fixed;
-        top: 56px; /* Высота шапки */
-        left: 0;
-        width: 100%;
-        height: calc(100vh - 56px);
-        background: var(--primary-color, #5d4037); /* Используем переменную цвета или запасной */
-        margin: 0;
-        border-radius: 0;
-        box-shadow: none;
-        padding-top: 20px;
-        
-        /* ВОТ ГЛАВНОЕ ИЗМЕНЕНИЕ: */
-        align-items: center; /* Центрируем сами ссылки по горизонтали */
-    }
-
-    .nav-menu a {
-        color: white;
-        font-size: 1.2rem;
-        text-align: center; /* Текст внутри ссылки по центру */
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-        
-        /* Делаем ссылки шире, чтобы они были как кнопки на всю ширину */
-        width: 100%; 
-        padding: 20px 0; /* Увеличиваем отступы сверху и снизу, чтобы было удобно нажимать */
-    }
-    
-    .nav-menu a:hover {
-        background: rgba(255,255,255,0.1);
-        color: #ffccbc;
-    }
-}
+        /* Мобильная версия */
+        @media (max-width: 768px) {
+            .products { grid-template-columns: 1fr; } 
+            .page-title { font-size: 1.5rem; }
+        }
     </style>
 </head>
 <body>
@@ -175,76 +114,89 @@
         <div class="container"><p>&copy; 2024 Мастерская woodbox. Все права защищены.</p></div>
     </footer>
 
-    <!-- ЛАЙТБОКС -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightbox-close">&times;</button>
-        <button class="lightbox-nav lightbox-prev" id="lightbox-prev">&#10094;</button>
-        <img src="" alt="Просмотр" class="lightbox-img" id="lightbox-img">
-        <button class="lightbox-nav lightbox-next" id="lightbox-next">&#10095;</button>
-        <div class="lightbox-dots" id="lightbox-dots"></div>
-        <div class="lightbox-counter" id="lightbox-counter"></div>
-    </div>
-
     <script>
-        // --- БАЗА ТОВАРОВ (Замените картинки на свои) ---
+        // --- БАЗА ТОВАРОВ (ПОЛНАЯ, 40 ШТУК) ---
         const productsDB = [
-            // Ремни (belts)
-            { id: 1, title: "Классический ремень", price: 4500, category: "belts", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
+            // === РЕМНИ ===
+            { id: 1, title: "Ремень кожаный классический", price: 4500, category: "belts", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
             { id: 2, title: "Ремень с кованой пряжкой", price: 5200, category: "belts", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
-            
-            // Кошельки (wallets)
-            { id: 3, title: "Портмоне с монетницей", price: 3200, category: "wallets", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
-            { id: 4, title: "Кошелек-книжка", price: 3800, category: "wallets", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
-            
-            // Брелки (keychains)
-            { id: 5, title: "Брелок из латуни", price: 1200, category: "keychains", images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&auto=format"] },
-            
-            // Игрушки (toys)
-            { id: 6, title: "Мишка классический", price: 2500, category: "toys", images: ["https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format"] },
-            { id: 7, title: "Зайка серый", price: 2200, category: "toys", images: ["https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format"] },
-            
-            // Одежда (clothes)
-            { id: 8, title: "Кожаная куртка", price: 12000, category: "clothes", images: ["https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&auto=format"] },
-            
-            // Посуда (dishes)
+            { id: 12, title: "Ремень женский с тиснением", price: 4200, category: "belts", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
+            { id: 13, title: "Ремень детский", price: 2000, category: "belts", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
+            { id: 38, title: "Ремень с двойной пряжкой", price: 5800, category: "belts", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
+
+            // === КОШЕЛЬКИ ===
+            { id: 3, title: "Портмоне с отделением для монет", price: 3200, category: "wallets", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
+            { id: 4, title: "Кошелек-книжка ручной работы", price: 3800, category: "wallets", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
+            { id: 14, title: "Кошелек мини (картхолдер)", price: 2800, category: "wallets", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
+            { id: 15, title: "Женский клатч на молнии", price: 5500, category: "wallets", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
+            { id: 16, title: "Портмоне на молнии (Zip-Around)", price: 6200, category: "wallets", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
+            { id: 37, title: "Кожаный кошелек для мелочи", price: 1000, category: "wallets", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
+
+            // === АКСЕССУАРЫ ===
+            { id: 5, title: "Брелок из латуни и кожи", price: 1200, category: "keychains", images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&auto=format"] },
+            { id: 17, title: "Обложка для паспорта", price: 2500, category: "keychains", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
+            { id: 18, title: "Ключница на кнопке", price: 1500, category: "keychains", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
+            { id: 19, title: "Браслет кожаный плетеный", price: 1200, category: "keychains", images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format"] },
+            { id: 20, title: "Подставка под кружку (кожаная)", price: 800, category: "keychains", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
+            { id: 36, title: "Кожаный брелок для ключей (авто)", price: 1100, category: "keychains", images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&auto=format"] },
+            { id: 40, title: "Браслет с тиснением", price: 1300, category: "keychains", images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format"] },
+
+            // === СУМКИ / ОДЕЖДА ===
+            { id: 8, title: "Сумка-шоппер кожаная", price: 8500, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
+            { id: 21, title: "Барсетка мужская", price: 6500, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
+            { id: 22, title: "Сумка через плечо (кросс-боди)", price: 7800, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
+            { id: 23, title: "Рюкзак кожаный городской", price: 12000, category: "clothes", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
+            { id: 24, title: "Поясная сумка (бананка)", price: 4800, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
+            { id: 39, title: "Кожаный портфель-мессенджер", price: 11000, category: "clothes", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
+
+            // === ПРОЧЕЕ (Кожа) ===
+            { id: 25, title: "Чехол для очков", price: 1800, category: "leather_other", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
+            { id: 26, title: "Обложка для ежедневника А5", price: 3500, category: "leather_other", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
+            { id: 27, title: "Чехол для ножа", price: 1500, category: "leather_other", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
+            { id: 28, title: "Кожаный стакан (складной)", price: 2200, category: "leather_other", images: ["https://images.unsplash.com/photo-1623387641168-d9803ddd3f35?w=600&auto=format"] },
+            { id: 29, title: "Портфель для документов", price: 9500, category: "leather_other", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
+            { id: 30, title: "Кожаный органайзер для проводов", price: 1400, category: "leather_other", images: ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&auto=format"] },
+            { id: 31, title: "Фляга в кожаном чехле", price: 4500, category: "leather_other", images: ["https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format"] },
+            { id: 32, title: "Набор для ухода за обувью (кожаный)", price: 2600, category: "leather_other", images: ["https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&auto=format"] },
+            { id: 33, title: "Подвеска на шею (кожаная)", price: 900, category: "leather_other", images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format"] },
+            { id: 34, title: "Кожаный кейс для инструментов", price: 7800, category: "leather_other", images: ["https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format"] },
+            { id: 35, title: "Чехол для планшета", price: 4200, category: "leather_other", images: ["https://images.unsplash.com/photo-1620109401138-9a788f67a9a9?w=600&auto=format"] },
+
+            // === ДЕРЕВО (для теста) ===
             { id: 9, title: "Тарелка из дуба", price: 2800, category: "dishes", images: ["https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&auto=format"] },
             { id: 10, title: "Разделочная доска", price: 1500, category: "dishes", images: ["https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=600&auto=format"] },
 
-            // Распродажа (sale)
-            { id: 11, title: "Браслет (уценка)", price: 800, category: "sale", images: ["https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&auto=format"] }
+            // === ИГРУШКИ (для теста) ===
+            { id: 6, title: "Мишка вязаный плюшевый", price: 2500, category: "toys", images: ["https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format"] },
+            { id: 7, title: "Зайка серый вязаный", price: 2200, category: "toys", images: ["https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600&auto=format"] }
         ];
 
-        // Названия для заголовков
         const categoryNames = {
             'all': 'Все изделия',
             'belts': 'Ремни',
             'wallets': 'Кошельки',
-            'keychains': 'Брелки',
+            'keychains': 'Аксессуары',
             'toys': 'Игрушки',
             'clothes': 'Одежда',
             'dishes': 'Посуда',
-            'sale': 'Распродажа'
+            'leather_other': 'Прочее (Кожа)'
         };
 
-        // --- ЛОГИКА ---
         const productGrid = document.getElementById('product-grid');
         const categoryTitle = document.getElementById('category-title');
 
-        // Получаем параметр type из адресной строки
         const urlParams = new URLSearchParams(window.location.search);
         const currentCategory = urlParams.get('type') || 'all';
 
-        // Устанавливаем заголовок
         if (categoryNames[currentCategory]) {
             categoryTitle.textContent = categoryNames[currentCategory];
             document.title = categoryNames[currentCategory] + ' — Мастерская woodbox';
-        } else {
-            categoryTitle.textContent = 'Неизвестная категория';
         }
 
         function renderProducts() {
             productGrid.innerHTML = '';
             
+            // Фильтруем товары
             const filtered = currentCategory === 'all' 
                 ? productsDB 
                 : productsDB.filter(p => p.category === currentCategory);
@@ -262,26 +214,17 @@
                 const photoBadge = product.images.length > 1 ? `<span class="photo-count">📷 ${product.images.length}</span>` : '';
 
                 card.innerHTML = `
-                    <div class="product-img-wrapper" data-id="${product.id}">
+                    <a href="product.html?id=${product.id}" class="product-img-wrapper">
                         <img src="${firstImg}" alt="${product.title}" class="product-img" loading="lazy">
                         ${photoBadge}
-                    </div>
+                    </a>
                     <div class="product-info">
-                        <h3 class="product-title">${product.title}</h3>
+                        <a href="product.html?id=${product.id}" class="product-title">${product.title}</a>
                         <div class="product-price">${product.price} ₽</div>
                         <a href="${tgLink}" target="_blank" class="btn-order">Заказать</a>
                     </div>
                 `;
                 productGrid.appendChild(card);
-            });
-
-            // Обработчики лайтбокса
-            document.querySelectorAll('.product-img-wrapper').forEach(wrapper => {
-                wrapper.addEventListener('click', () => {
-                    const id = parseInt(wrapper.getAttribute('data-id'));
-                    const product = productsDB.find(p => p.id === id);
-                    openLightbox(product.images, 0);
-                });
             });
         }
 
@@ -291,47 +234,6 @@
         burgerBtn.addEventListener('click', (e) => { e.stopPropagation(); navMenu.classList.toggle('active'); });
         document.addEventListener('click', (e) => { if (!navMenu.contains(e.target) && !burgerBtn.contains(e.target)) navMenu.classList.remove('active'); });
 
-        // --- ЛАЙТБОКС (копия кода) ---
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const lightboxDots = document.getElementById('lightbox-dots');
-        const lightboxCounter = document.getElementById('lightbox-counter');
-        const btnPrev = document.getElementById('lightbox-prev');
-        const btnNext = document.getElementById('lightbox-next');
-        const btnClose = document.getElementById('lightbox-close');
-        let currentImages = [], currentIndex = 0;
-
-        function openLightbox(images, index) { currentImages = images; currentIndex = index; lightbox.classList.add('active'); updateLightbox(); }
-        function closeLightbox() { lightbox.classList.remove('active'); currentImages = []; }
-        function updateLightbox() {
-            lightboxImg.src = currentImages[currentIndex];
-            lightboxCounter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
-            lightboxDots.innerHTML = '';
-            if (currentImages.length > 1) {
-                currentImages.forEach((_, i) => {
-                    const dot = document.createElement('button');
-                    dot.className = 'lightbox-dot' + (i === currentIndex ? ' active' : '');
-                    dot.addEventListener('click', () => { currentIndex = i; updateLightbox(); });
-                    lightboxDots.appendChild(dot);
-                });
-            }
-            btnPrev.style.display = currentImages.length <= 1 ? 'none' : 'block';
-            btnNext.style.display = currentImages.length <= 1 ? 'none' : 'block';
-        }
-        function nextImage() { if (currentImages.length <= 1) return; currentIndex = (currentIndex + 1) % currentImages.length; updateLightbox(); }
-        function prevImage() { if (currentImages.length <= 1) return; currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length; updateLightbox(); }
-        btnNext.addEventListener('click', (e) => { e.stopPropagation(); nextImage(); });
-        btnPrev.addEventListener('click', (e) => { e.stopPropagation(); prevImage(); });
-        btnClose.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('active')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowRight') nextImage();
-            if (e.key === 'ArrowLeft') prevImage();
-        });
-
-        // Запускаем рендер
         renderProducts();
     </script>
 </body>
